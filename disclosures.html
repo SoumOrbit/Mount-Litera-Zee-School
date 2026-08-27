@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mandatory Disclosures</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+   <style> -->
+
+/* HERO (same tone as vision page) */
+/* .breadcrumb-section {
+  position: relative;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('Assets/images/slider 6.png') center/cover no-repeat;
+}
+
+.breadcrumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(31, 63, 93, 0.75),
+    rgba(31, 63, 93, 0.75)
+  );
+}
+
+.breadcrumb-wrapper {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+} */
+
+.page-title {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.page-description {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/* SAME breadcrumb style */
+/* .breadcrumb {
+  justify-content: center;
+  background: transparent;
+}
+
+.breadcrumb-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+  color: var(--color-primary-light);
+}
+
+.breadcrumb-item.active {
+  color: #ddd;
+} */
+
+/* TABLE DESIGN */
+.table-custom {
+  border: 1px solid #0d6efd;
+}
+
+.table-custom th {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.table-custom td {
+  background: #f8f9fa;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .breadcrumb-section { height: 240px; }
+  .page-title { font-size: 30px; }
+}
+
+/* Table Header Gradient (Premium Look) */
+.table-custom thead th {
+  background: linear-gradient(135deg, #1f3f5d, #1E6F8C); /* navy → primary */
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+/* Optional: better row contrast */
+.table-custom tbody td {
+  background: #f8f9fa;
+  vertical-align: middle;
+}
+
+/* Optional: hover effect */
+.table-custom tbody tr:hover td {
+  background: #eef4f8;
+  transition: 0.3s ease;
+}
+
+</style> 
+  </head>
+
+  <body>
+    <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="ticker-label"><i class="fa fa-bullhorn"></i> News</span>
+        <div class="ticker-track">
+          <div class="ticker-content">
+            <span><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply Now!</span>
+            <span><i class="fa fa-trophy"></i>Our students won State Science Olympiad 🏆</span>
+            <span><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th May 2025</span>
+            <span><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for 3rd May</span>
+            <span><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply Now!</span>
+            <span><i class="fa fa-trophy"></i>Our students won State Science Olympiad 🏆</span>
+            <span><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th May 2025</span>
+            <span><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for 3rd May</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-contact">
+          <a href="tel:+919876543210"><i class="fa fa-phone-alt"></i><span>+91 98765 43210</span></a>
+          <div class="topbar-divider"></div>
+          <a href="mailto:info@vidyamandir.edu.in"><i class="fa fa-envelope"></i><span>info@vidyamandir.edu.in</span></a>
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-socials">
+          <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- ===== NAVBAR (YOUR SAME CODE) ===== -->
+      <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="#">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="overview.html">Overview</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="vision.html"
+                      >Mission &amp; Vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="philosophy.html"
+                      >Philosophy</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="disclosures.html"
+                      >Mandatory Disclosures</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Core Team</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="director.html">Director</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html">Head of School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="chairmain.html">Chairman</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="faculty.html">Faculty</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="playground.html"
+                      >Play Ground</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Indoor Games</a></li>
+                  <li><a class="dropdown-item" href="#">Laboratories</a></li>
+                  <li><a class="dropdown-item" href="#">Library</a></li>
+                  <li><a class="dropdown-item" href="#">Arts</a></li>
+                  <li>
+                    <a class="dropdown-item" href="#">Dance &amp; Music</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#">Skating</a></li>
+                  <li><a class="dropdown-item" href="#">Transport</a></li>
+                  <li><a class="dropdown-item" href="#">More Facilities</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Academics</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="curriculum.html"
+                      >CBSE Curriculum</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="academic-calender.html"
+                      >Academic Calendar</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Exam Schedule</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >School Life</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="#">Community Services</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#"
+                      >Co-curricular Activities</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Student Council</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="career.html">Career</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admission</a
+                >
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="guideline.html">Guidelines</a></li>
+                  <li><a class="dropdown-item" href="procedure.html">Procedure</a></li>
+                  <li><a class="dropdown-item" href="conduct.html">Code of Conduct</a></li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html"
+                      >Apply Online</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Gallery</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Photos</a>
+                  </li>
+                  <li><a class="dropdown-item" href="video.html">Videos</a></li>
+                  <li>
+                    <a class="dropdown-item" href="#">School Newsletter</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#">School Events</a></li>
+                </ul>
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="#" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>+91 98765 43210</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>info@vidyamandir.edu.in</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+    <!-- paste your navbar here EXACT same (no change needed) -->
+
+    <!-- ===== HERO + BREADCRUMB ===== -->
+    <section class="breadcrumb-section">
+      <div class="breadcrumb-overlay"></div>
+
+      <div class="container">
+        <div class="breadcrumb-wrapper">
+          <h1 class="page-title">DISCLOSURES</h1>
+
+          <p class="page-description">
+            Transparency and compliance information of our institution
+          </p>
+
+          <!-- SAME breadcrumb -->
+          <!-- <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-house-door-fill"></i> Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-building"></i> About Us
+            </a>
+          </li>
+          <li class="breadcrumb-item active">
+            <i class="bi bi-file-earmark-text-fill"></i> Mandatory Disclosures
+          </li>
+        </ol>
+      </nav> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTENT ===== -->
+    <section class="py-5">
+      <div class="container">
+        <h5 class="text-danger fw-bold">
+          MANDATORY PUBLIC DISCLOSURE:
+          <a href="#" class="text-primary">Click here to view file</a>
+        </h5>
+
+        <p>
+          SCHOOL TOUR:
+          <a href="#" class="text-primary">Click to View Video</a>
+        </p>
+
+        <h6 class="text-danger mt-4">A. General Information</h6>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-custom mt-3">
+            <thead>
+              <tr>
+                <th>SNo</th>
+                <th>Information</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Name of the School</td>
+                <td>ST. ANTHONY'S GRAMMAR HIGH SCHOOL, DAMMAIGUDA</td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>Affiliation No.</td>
+                <td>-</td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>State Recognition Numbers</td>
+                <td>
+                  VI to X - 4392/B2/2018<br />
+                  PP to V - 5043/A4/2018
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>School Code</td>
+                <td>30860</td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td>Complete Address</td>
+                <td>
+                  H.No. 8-315, Sy No. 412, Dwarakapuri Colony, Dammaiguda,
+                  Keesara Mandal, Hyderabad, Telangana - 500083
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER (YOUR SAME CODE) ===== -->
+    <footer class="school-footer-section">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- COLUMN 1 (LOGO + ABOUT) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-brand">
+              <div class="school-footer-logo-wrap">
+                <img
+                  src="Assets/logos/white Background.png"
+                  alt="SAGHS Logo"
+                  class="school-footer-logo-img"
+                />
+              </div>
+
+              <p class="school-footer-text">
+                St.Anthony's Grammar High School has been rendering its services
+                for more than a decade. We are happy to declare it was a
+                wonderful experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (GET IN TOUCH) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Get in Touch</h5>
+              <ul class="list-unstyled school-footer-contact">
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>
+                    8 - 315, Dwarakapuri Colony,<br />
+                    Dammaiguda, Keesara,<br />
+                    Hyderabad
+                  </span>
+                </li>
+
+                <li>
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>8125076632, 9000062255</span>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>thesaghs@gmail.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (USEFUL LINKS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Useful Links</h5>
+              <ul class="list-unstyled">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Class Schedule</a></li>
+                <li><a href="#">Teacher & Staff</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (WORKING HOURS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Working Hours</h5>
+
+              <div class="school-footer-hours">
+                <div class="hours-row">
+                  <span>Mon-Fri</span>
+                  <span>08:30-17:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Saturday</span>
+                  <span>08:30-16:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Sunday</span>
+                  <span class="closed">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-footer-divider"></div>
+
+        <!-- BOTTOM -->
+        <div class="text-center school-footer-bottom">
+          <p class="mb-0">
+            All Rights Reserved to St.Anthony's Grammar High School
+          </p>
+        </div>
+      </div>
+    </footer>
+    <!-- paste your footer here EXACT same -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

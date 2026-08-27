@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+ 
+
+    /* Gallery Container */
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .gallery-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: #0a1c4e;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .gallery-header h1 i {
+      color: #e3342f;
+      font-size: 42px;
+    }
+
+    .gallery-header p {
+      color: #718096;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      background: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .breadcrumb a {
+      color: #0a1c4e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .breadcrumb a:hover {
+      color: #e3342f;
+    }
+
+    .breadcrumb i {
+      color: #e3342f;
+      font-size: 12px;
+    }
+
+    .breadcrumb span {
+      color: #e3342f;
+      font-weight: 700;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group label {
+      font-weight: 800;
+      color: #0a1c4e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group label i {
+      color: #e3342f;
+    }
+
+    .category-dropdown {
+      padding: 12px 20px;
+      border: 2px solid #eef2f7;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 180px;
+    }
+
+    .category-dropdown:hover,
+    .category-dropdown:focus {
+      border-color: #e3342f;
+      outline: none;
+    }
+
+    .results-count {
+      font-size: 14px;
+      color: #718096;
+      font-weight: 600;
+    }
+
+    .results-count span {
+      color: #e3342f;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    /* Gallery Card */
+    .gallery-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .image-wrapper {
+      position: relative;
+      overflow: hidden;
+      height: 240px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.08);
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(227, 52, 47, 0.9);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(5px);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      padding: 15px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover .overlay {
+      transform: translateY(0);
+    }
+
+    .overlay i {
+      color: white;
+      font-size: 24px;
+    }
+
+    .card-info {
+      padding: 15px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      color: #0a1c4e;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: #cbd5e0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 60px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .page-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #eef2f7;
+      background: white;
+      color: #0a1c4e;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .page-btn.active {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-numbers {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-number {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #eef2f7;
+      background: white;
+      color: #0a1c4e;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-number:hover {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    .page-number.active {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.1);
+    }
+
+    .modal-caption {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 60px;
+      background: white;
+      border-radius: 20px;
+    }
+
+    .no-results i {
+      font-size: 60px;
+      color: #cbd5e0;
+      margin-bottom: 20px;
+    }
+
+    .no-results h3 {
+      color: #0a1c4e;
+      margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 15px;
+      }
+      
+      .gallery-header h1 {
+        font-size: 28px;
+      }
+      
+      .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-group {
+        justify-content: space-between;
+      }
+      
+      .category-dropdown {
+        width: 100%;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+      }
+      
+      .page-btn, .page-number {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+   
+ <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="ticker-label"
+            ><i class="fa fa-bullhorn"></i> Notice</span
+          >
+          <div class="ticker-track">
+            <div class="ticker-content">
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-contact">
+            <a href="tel:+919776633933"
+              ><i class="fa fa-phone-alt"></i><span>+919776633933</span></a
+            >
+            <div class="topbar-divider"></div>
+            <a href="mailto:info@vidyamandir.edu.in"
+              ><i class="fa fa-envelope"></i
+              ><span>info@mountliteraTangi.com</span></a
+            >
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-socials">
+            <a href="#" class="social-btn" title="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-btn" title="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="social-btn" title="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a href="#" class="social-btn" title="Twitter"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a href="#" class="social-btn" title="WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="index.html">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourschool.html">Our School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="zeeschool.html"
+                      >Mount Litera Zee School</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="Mission.html"
+                      >Our Mission</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="Vision.html"
+                      >Our vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html"
+                      >Principal Message</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="value.html"
+                      >Value Education</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admissions</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="guideline.html">Guidelines and Procedures</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="conduct.html">School Rules and Regulations</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html">Enquiry Form</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Why MLZS</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="whymlz.html"
+                      >Why MLZS</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="beyond-academic.html">Beyond Academics</a></li>
+                  <li><a class="dropdown-item" href="program.html">Programs</a></li>
+                  <li><a class="dropdown-item" href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                 
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Features and Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourcampus.html"
+                      >Our Campus</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href=""
+                      >Hi-tech Classes</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Sports</a></li>
+                   <li><a class="dropdown-item" href="#">Faculty</a></li>
+                    <li><a class="dropdown-item" href="#">School Timing</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Parent Corner</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Gallery</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="news.html"
+                      >News and Events</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Accolades</a></li>
+                   <li><a class="dropdown-item" href="school-calender.html">School Calender</a></li>
+                    <li><a class="dropdown-item" href="https://web.archive.org/web/20220328121428/https://innovasphere.com/tctracking/">View Issued TCS</a></li>
+                     
+                </ul>
+              </li>
+          
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link "
+                  href="career.html"
+                  role="button"
+                 
+                  aria-expanded="false"
+                  >Careers</a
+                >
+              
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link"
+                  href="https://web.archive.org/web/20220317050415/https://mlz.innovasphere.com/"
+                  role="button"
+                  aria-expanded="false"
+                  >Education Plus</a
+                >
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="contactus.html" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+
+<!-- Breadcrumb Section -->
+<section class="breadcrumb-section">
+  <div class="breadcrumb-overlay"></div>
+  <div class="container">
+    <div class="breadcrumb-wrapper">
+    
+      
+      <!-- Page Title -->
+      <div class="page-title-wrapper">
+        <h1 class="page-title">Gallery</h1>
+        <p class="page-description">Explore moments captured at our school</p>
+      </div>
+      
+        <nav style="display: none;" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-house-door-fill"></i> Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-building"></i> About Us
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <i class="bi bi-flag-fill"></i> Our Campus
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+<br>
+
+
+<div class="gallery-container">
+
+    
+
+
+  <!-- Header -->
+  <div class="gallery-header">
+    <h1>
+      <i class="fas fa-images"></i>
+      Our Photo Gallery
+    </h1>
+    <p>Capturing precious moments and memories of our school community</p>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label><i class="fas fa-filter"></i> Filter by Category:</label>
+      <select id="categoryFilter" class="category-dropdown">
+  <option value="all">All Categories</option>
+  <option value="photo">📷 Photo</option>
+  <option value="video">🎥 Video</option>
+  <option value="media">📰 Media</option>
+</select>
+    </div>
+    <div class="results-count">
+      <i class="fas fa-images"></i> Showing <span id="totalCount">0</span> photos
+    </div>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div id="galleryGrid" class="gallery-grid"></div>
+
+  <!-- Pagination -->
+  <div id="pagination" class="pagination"></div>
+</div>
+
+
+
+
+<a href="https://wa.me/919876543210?text=Hi%21%20I%20want%20to%20know%20more%20about%20admissions" class="floating-whatsapp" target="_blank" data-tooltip="WhatsApp Us">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer class="school-footer-section">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- COLUMN 1 (LOGO + ABOUT) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-brand">
+              <div class="school-footer-logo-wrap">
+                <img
+                  src="Assets/logos/whitelogo.png"
+                  alt="SAGHS Logo"
+                  class="school-footer-logo-img"
+                />
+              </div>
+
+              <p class="school-footer-text">
+                Welcome to MLZ Tangi. We are glad to have you around.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (GET IN TOUCH) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Get in Touch</h5>
+              <ul class="list-unstyled school-footer-contact">
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>
+                   in front of OMFED Plant, Chandeswar<br>
+Po-Chandeswar, Via-Tangi, Dist-Khordha<br>
+Odisha, PIN-752023
+                  </span>
+                </li>
+
+                <li>
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (USEFUL LINKS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Useful Links</h5>
+              <ul class="list-unstyled">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Class Schedule</a></li>
+                <li><a href="#">Teacher & Staff</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (WORKING HOURS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Working Hours</h5>
+
+              <div class="school-footer-hours">
+                <div class="hours-row">
+                  <span>Mon-Fri</span>
+                  <span>08:30-17:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Saturday</span>
+                  <span>08:30-16:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Sunday</span>
+                  <span class="closed">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-footer-divider"></div>
+
+        <!-- BOTTOM -->
+        <div class="text-center school-footer-bottom">
+          <p class="mb-0">
+           © 2018 MLZS Tangi 
+          </p>
+        </div>
+      </div>
+    </footer>
+
+<script>
+  // Gallery Data
+ const galleryData = [
+  // PHOTO
+  { id: 1, title: "School Campus", category: "photo", image: "https://images.unsplash.com/photo-1562774053-701939374585", date: "March 15, 2025" },
+  { id: 2, title: "Classroom Activity", category: "photo", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7", date: "April 10, 2025" },
+
+  // VIDEO (use thumbnail image)
+  { id: 3, title: "Annual Function Video", category: "video", image: "https://images.unsplash.com/photo-1492724441997-5dc865305da7", date: "May 20, 2025" },
+  { id: 4, title: "Sports Day Highlights", category: "video", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211", date: "June 5, 2025" },
+
+  // MEDIA
+  { id: 5, title: "Newspaper Coverage", category: "media", image: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167", date: "July 15, 2025" },
+  { id: 6, title: "School Magazine", category: "media", image: "https://images.unsplash.com/photo-1512820790803-83ca734da794", date: "August 12, 2025" }
+];
+
+  // Pagination variables
+  let currentPage = 1;
+  let itemsPerPage = 9;
+  let currentFilter = "all";
+  let filteredData = [...galleryData];
+
+  // DOM Elements
+  const galleryGrid = document.getElementById('galleryGrid');
+  const paginationDiv = document.getElementById('pagination');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const totalCountSpan = document.getElementById('totalCount');
+
+  // Filter data based on category
+  function filterData() {
+    if (currentFilter === "all") {
+      filteredData = [...galleryData];
+    } else {
+      filteredData = galleryData.filter(item => item.category === currentFilter);
+    }
+    currentPage = 1;
+    updateTotalCount();
+    renderGallery();
+    renderPagination();
+  }
+
+  // Update total count display
+  function updateTotalCount() {
+    totalCountSpan.textContent = filteredData.length;
+  }
+
+  // Get current page items
+  function getCurrentPageItems() {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    return filteredData.slice(startIndex, endIndex);
+  }
+
+  // Get category badge label
+function getCategoryLabel(category) {
+  const labels = {
+    photo: "📷 Photo",
+    video: "🎥 Video",
+    media: "📰 Media"
+  };
+  return labels[category] || category;
+}
+
+  // Render gallery
+  function renderGallery() {
+    const currentItems = getCurrentPageItems();
+    
+    if (currentItems.length === 0) {
+      galleryGrid.innerHTML = `
+        <div class="no-results" style="grid-column: 1/-1;">
+          <i class="fas fa-camera"></i>
+          <h3>No photos found</h3>
+          <p>Try changing the category filter</p>
+        </div>
+      `;
+      return;
+    }
+
+    galleryGrid.innerHTML = currentItems.map(item => `
+      <div class="gallery-card" onclick="openModal('${item.image}', '${item.title}', '${item.category}', '${item.date}')">
+        <div class="image-wrapper">
+          <img src="${item.image}" alt="${item.title}" class="gallery-img" loading="lazy">
+          <div class="category-badge">${getCategoryLabel(item.category)}</div>
+          <div class="overlay">
+            <i class="fas fa-search-plus"></i>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">${item.title}</div>
+          <div class="card-date"><i class="far fa-calendar-alt"></i> ${item.date}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Render pagination
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    
+    if (totalPages <= 1) {
+      paginationDiv.innerHTML = '';
+      return;
+    }
+
+    let paginationHTML = `
+      <button class="page-btn" id="firstPage" ${currentPage === 1 ? 'disabled' : ''}>
+        <i class="fas fa-angle-double-left"></i>
+      </button>
+      <button class="page-btn" id="prevPage" ${currentPage === 1 ? 'disabled' : ''}>
+        <i class="fas fa-angle-left"></i>
+      </button>
+      <div class="page-numbers">
+    `;
+
+    // Calculate page numbers to show
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, currentPage + 2);
+
+    if (startPage > 1) {
+      paginationHTML += `<button class="page-number" data-page="1">1</button>`;
+      if (startPage > 2) paginationHTML += `<span class="page-dots">...</span>`;
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      paginationHTML += `
+        <button class="page-number ${i === currentPage ? 'active' : ''}" data-page="${i}">
+          ${i}
+        </button>
+      `;
+    }
+
+    if (endPage < totalPages) {
+      if (endPage < totalPages - 1) paginationHTML += `<span class="page-dots">...</span>`;
+      paginationHTML += `<button class="page-number" data-page="${totalPages}">${totalPages}</button>`;
+    }
+
+    paginationHTML += `
+      </div>
+      <button class="page-btn" id="nextPage" ${currentPage === totalPages ? 'disabled' : ''}>
+        <i class="fas fa-angle-right"></i>
+      </button>
+      <button class="page-btn" id="lastPage" ${currentPage === totalPages ? 'disabled' : ''}>
+        <i class="fas fa-angle-double-right"></i>
+      </button>
+    `;
+
+    paginationDiv.innerHTML = paginationHTML;
+
+    // Add event listeners
+    document.getElementById('firstPage')?.addEventListener('click', () => goToPage(1));
+    document.getElementById('prevPage')?.addEventListener('click', () => goToPage(currentPage - 1));
+    document.getElementById('nextPage')?.addEventListener('click', () => goToPage(currentPage + 1));
+    document.getElementById('lastPage')?.addEventListener('click', () => goToPage(totalPages));
+    
+    document.querySelectorAll('.page-number').forEach(btn => {
+      btn.addEventListener('click', () => goToPage(parseInt(btn.dataset.page)));
+    });
+  }
+
+  // Go to specific page
+  function goToPage(page) {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderGallery();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Modal functions
+  function openModal(imageUrl, title, category, date) {
+    const modalHtml = `
+      <div class="modal-overlay" id="imageModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+          <img src="${imageUrl}" alt="${title}" class="modal-img">
+          <div class="modal-caption">
+            <strong>${title}</strong> | ${getCategoryLabel(category)} | ${date}
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(event) {
+    if (event && event.target !== event.currentTarget && event.target.classList?.contains('modal-close') === false) return;
+    const modal = document.getElementById('imageModal');
+    if (modal) {
+      modal.remove();
+      document.body.style.overflow = '';
+    }
+  }
+
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+
+  // Category filter event listener
+  categoryFilter.addEventListener('change', (e) => {
+    currentFilter = e.target.value;
+    filterData();
+  });
+
+  // Initialize gallery
+  function init() {
+    filterData();
+  }
+
+  init();
+</script>
+
+<script src="js/school.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>

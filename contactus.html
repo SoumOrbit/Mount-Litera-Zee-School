@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE SAGHS</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --orange: #e8601c;
+        --orange-light: #fff0e8;
+        --orange-mid: #fddcc8;
+        --text-dark: #2b2b2b;
+        --text-mid: #6b6b6b;
+        --text-light: #a0a0a0;
+        --border: #ede8e1;
+        --bg-page: #f9f6f2;
+        --bg-white: #ffffff;
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 6px 30px rgba(0, 0, 0, 0.09);
+        --shadow-hover: 0 10px 40px rgba(232, 96, 28, 0.12);
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+
+      /* ════════════════════════════
+       TOPBAR
+    ════════════════════════════ */
+      /* .topbar {
+        background: #1a1a1a;
+        color: #ccc;
+        font-size: 12.5px;
+        height: 40px;
+        overflow: hidden;
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        max-width: 100%;
+        padding: 0 20px;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow: hidden;
+        flex: 1;
+        min-width: 0;
+      }
+      .ticker-label {
+        background: var(--orange);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 0 14px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .ticker-track {
+        overflow: hidden;
+        flex: 1;
+        min-width: 0;
+        padding-left: 16px;
+      }
+      .ticker-content {
+        display: flex;
+        gap: 56px;
+        white-space: nowrap;
+        animation: ticker 30s linear infinite;
+        width: max-content;
+      }
+      .ticker-content span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #ccc;
+        font-size: 12px;
+      }
+      .ticker-content span i {
+        color: var(--orange);
+        font-size: 11px;
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        margin-left: 16px;
+      }
+      .topbar-contact {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .topbar-contact a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 12px;
+        transition: color 0.2s;
+      }
+      .topbar-contact a:hover {
+        color: var(--orange);
+      }
+      .topbar-contact a i {
+        color: var(--orange);
+        font-size: 11px;
+      }
+      .topbar-divider {
+        width: 1px;
+        height: 18px;
+        background: rgba(255, 255, 255, 0.15);
+        flex-shrink: 0;
+      }
+      .topbar-socials {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      } */
+      /* .social-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #aaa;
+        font-size: 11px;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .social-btn:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #fff;
+      } */
+      /* @media (max-width: 768px) {
+        .topbar-contact span,
+        .topbar-contact a:last-child,
+        .topbar-divider {
+          display: none;
+        }
+        .topbar-right {
+          gap: 6px;
+          margin-left: 8px;
+        }
+      } */
+
+      /* ════════════════════════════
+       BREADCRUMB HERO
+    ════════════════════════════ */
+      /* .breadcrumb-section {
+        background: linear-gradient(135deg, #fff8f4 0%, #fdeede 100%);
+        padding: 64px 0 52px;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .breadcrumb-section::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(232, 96, 28, 0.08) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        right: -70px;
+      }
+      .breadcrumb-section::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(232, 96, 28, 0.06) 0%,
+          transparent 70%
+        );
+        bottom: -70px;
+        left: -40px;
+      } */
+      /* .page-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--orange-light);
+        border: 1px solid var(--orange-mid);
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 30px;
+        margin-bottom: 16px;
+      }
+      .page-title {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
+      .page-title span {
+        color: var(--orange);
+      }
+      .page-subtitle {
+        font-size: 15px;
+        color: var(--text-mid);
+        font-weight: 400;
+      }
+      /* breadcrumb nav pills */
+
+
+      /* ════════════════════════════
+       CONTACT SECTION
+    ════════════════════════════ */
+      .contact-section {
+        padding: 64px 0 80px;
+        background: var(--bg-page);
+      }
+      .section-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 6px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 6px;
+      }
+      .section-desc {
+        font-size: 14px;
+        color: var(--text-mid);
+      }
+
+      /* ── FORM CARD ── */
+      .form-card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        padding: 36px 32px;
+        transition: box-shadow 0.3s;
+      }
+      .form-card:hover {
+        box-shadow: var(--shadow-hover);
+      }
+
+      .form-label-custom {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--text-mid);
+        margin-bottom: 6px;
+        display: block;
+      }
+      .form-control-custom {
+        width: 100%;
+        background: #fafaf8;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        font-family: "Nunito", sans-serif;
+        font-size: 14px;
+        color: var(--text-dark);
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .form-control-custom:focus {
+        border-color: var(--orange);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(232, 96, 28, 0.08);
+      }
+      .form-control-custom::placeholder {
+        color: #c4bfb8;
+      }
+      textarea.form-control-custom {
+        resize: none;
+        height: 120px;
+      }
+      select.form-control-custom {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A0A0A0' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 36px;
+      }
+      .btn-send {
+        background: var(--orange);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        padding: 13px 30px;
+        font-family: "Nunito", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          background 0.2s,
+          transform 0.15s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 14px rgba(232, 96, 28, 0.25);
+      }
+      .btn-send:hover {
+        background: #cc5118;
+        box-shadow: 0 6px 20px rgba(232, 96, 28, 0.32);
+        transform: translateY(-1px);
+      }
+      .btn-send:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .success-toast {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: #eef7e8;
+        border: 1px solid #c2e0a8;
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        font-size: 13.5px;
+        color: #3a7d1e;
+        margin-top: 14px;
+      }
+
+      /* ── INFO CARDS ── */
+      .info-card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 18px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 12px;
+        transition:
+          box-shadow 0.25s,
+          transform 0.25s;
+      }
+      .info-card:hover {
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
+      }
+      .info-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: var(--orange-light);
+        border: 1px solid var(--orange-mid);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 15px;
+        color: var(--orange);
+      }
+      .info-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-light);
+        margin-bottom: 3px;
+      }
+      .info-value {
+        font-size: 13.5px;
+        color: var(--text-dark);
+        line-height: 1.55;
+      }
+      .info-value a {
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .info-value a:hover {
+        color: var(--orange);
+      }
+
+      /* ── MAP CARD ── */
+      .map-card {
+        background: var(--bg-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        transition: box-shadow 0.3s;
+        margin-bottom: 14px;
+      }
+      .map-card:hover {
+        box-shadow: var(--shadow-hover);
+      }
+      .map-card-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .map-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .map-pin-dot {
+        width: 10px;
+        height: 10px;
+        background: var(--orange);
+        border-radius: 50%;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 3px rgba(232, 96, 28, 0.2);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 3px rgba(232, 96, 28, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(232, 96, 28, 0.08);
+        }
+      }
+      .map-header-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+      .map-header-sub {
+        font-size: 11.5px;
+        color: var(--text-light);
+      }
+      .map-open-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--orange-light);
+        border: 1px solid var(--orange-mid);
+        color: var(--orange);
+        font-family: "Nunito", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .map-open-btn:hover {
+        background: var(--orange-mid);
+        color: var(--orange);
+      }
+      .map-iframe-wrap {
+        height: 220px;
+      }
+      .map-iframe-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      /* ── SOCIAL ROW ── */
+      .or-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 16px 0 14px;
+        font-size: 11px;
+        color: var(--text-light);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .or-divider::before,
+      .or-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .social-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .social-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fafaf8;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 13px;
+        font-size: 12.5px;
+        color: var(--text-mid);
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          background 0.2s;
+      }
+      .social-chip:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+        background: var(--orange-light);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 991px) {
+        .topbar-contact a:last-child,
+        .topbar-contact .topbar-divider:last-child {
+          display: none;
+        }
+      }
+      @media (max-width: 768px) {
+        .page-title {
+          font-size: 30px;
+        }
+        .form-card {
+          padding: 24px 18px;
+        }
+        .contact-section {
+          padding: 40px 0 60px;
+        }
+        .breadcrumb-section {
+          padding: 44px 0 36px;
+        }
+      }
+    </style>
+  </head>
+<body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="ticker-label"
+            ><i class="fa fa-bullhorn"></i> Notice</span
+          >
+          <div class="ticker-track">
+            <div class="ticker-content">
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-contact">
+            <a href="tel:+919776633933"
+              ><i class="fa fa-phone-alt"></i><span>+919776633933</span></a
+            >
+            <div class="topbar-divider"></div>
+            <a href="mailto:info@vidyamandir.edu.in"
+              ><i class="fa fa-envelope"></i
+              ><span>info@mountliteraTangi.com</span></a
+            >
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-socials">
+            <a href="#" class="social-btn" title="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-btn" title="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="social-btn" title="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a href="#" class="social-btn" title="Twitter"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a href="#" class="social-btn" title="WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="index.html">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourschool.html">Our School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="zeeschool.html"
+                      >Mount Litera Zee School</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="Mission.html"
+                      >Our Mission</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="Vision.html"
+                      >Our vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html"
+                      >Principal Message</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="value.html"
+                      >Value Education</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admissions</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="guideline.html">Guidelines and Procedures</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="conduct.html">School Rules and Regulations</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html">Enquiry Form</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Why MLZS</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="whymlz.html"
+                      >Why MLZS</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="beyond-academic.html">Beyond Academics</a></li>
+                  <li><a class="dropdown-item" href="program.html">Programs</a></li>
+                  <li><a class="dropdown-item" href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                 
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Features and Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourcampus.html"
+                      >Our Campus</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href=""
+                      >Hi-tech Classes</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Sports</a></li>
+                   <li><a class="dropdown-item" href="#">Faculty</a></li>
+                    <li><a class="dropdown-item" href="#">School Timing</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Parent Corner</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Gallery</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="news.html"
+                      >News and Events</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Accolades</a></li>
+                   <li><a class="dropdown-item" href="school-calender.html">School Calender</a></li>
+                    <li><a class="dropdown-item" href="https://web.archive.org/web/20220328121428/https://innovasphere.com/tctracking/">View Issued TCS</a></li>
+                     
+                </ul>
+              </li>
+          
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link "
+                  href="career.html"
+                  role="button"
+                 
+                  aria-expanded="false"
+                  >Careers</a
+                >
+              
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link"
+                  href="https://web.archive.org/web/20220317050415/https://mlz.innovasphere.com/"
+                  role="button"
+                  aria-expanded="false"
+                  >Education Plus</a
+                >
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="contactus.html" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     BREADCRUMB HERO
+════════════════════════════════ -->
+    <section class="breadcrumb-section">
+      <div class="breadcrumb-overlay"></div>
+      <div class="container">
+        <div class="breadcrumb-wrapper">
+          <!-- Page Title -->
+          <div class="page-title-wrapper">
+            <h1 class="page-title">contact us</h1>
+            <p class="page-description">
+              Get in touch with us for any queries or information
+            </p>
+          </div>
+
+          <nav style="display: none" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="#" class="breadcrumb-link">
+                  <i class="bi bi-house-door-fill"></i> Home
+                </a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="#" class="breadcrumb-link">
+                  <i class="bi bi-building"></i> About Us
+                </a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <i class="bi bi-flag-fill"></i> Our Campus
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+     CONTACT SECTION
+════════════════════════════════ -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- LEFT: FORM CARD -->
+          <div class="col-lg-7">
+            <br>
+            <p class="section-eyebrow">Contact Us</p>
+            <h2 class="section-title">We would love to hear from you.</h2>
+            <p class="section-desc mb-4"><strong> Your Message:</strong><br>
+             You can contact the school administration or admissions office for any further detail on the school at the address given on the right side. Else, please fill in the details in the space given below. Our representative will call you shortly to address your query.
+            </p>
+
+            <div class="form-card">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Your Name</label>
+                  <input
+                    type="text"
+                    class="form-control-custom"
+                    placeholder="e.g. Rahul Sharma"
+                    id="f-name"
+                  />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control-custom"
+                    placeholder="you@example.com"
+                    id="f-email"
+                  />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Phone Number</label>
+                  <input
+                    type="tel"
+                    class="form-control-custom"
+                    placeholder="+91 00000 00000"
+                    id="f-phone"
+                  />
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Subject</label>
+                  <select class="form-control-custom" id="f-subject">
+                    <option value="" disabled selected>Select a topic</option>
+                    <option>Admission Enquiry</option>
+                    <option>Fee Structure</option>
+                    <option>Academic Query</option>
+                    <option>Transport &amp; Facilities</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-custom">Your Message</label>
+                  <textarea
+                    class="form-control-custom"
+                    placeholder="Tell us how we can help you..."
+                    id="f-msg"
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <button class="btn-send" onclick="handleSend()">
+                    <i class="fa fa-paper-plane"></i> Send Message
+                  </button>
+                  <div class="success-toast" id="success-msg">
+                    <i class="fa fa-circle-check" style="font-size: 16px"></i>
+                    Your message has been sent! We'll respond shortly.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: MAP + INFO CARDS + SOCIAL -->
+          <div class="col-lg-5">
+            </br>
+            <p class="section-eyebrow">Contact Info</p>
+            <h2 class="section-title">Find Us Here</h2>
+            <p class="section-desc mb-4">
+              Visit us or reach out through any of the channels below.
+            </p>
+
+            <!-- MAP CARD -->
+            <!-- <div class="map-card">
+              <div class="map-card-header">
+                <div class="map-header-left">
+                  <div class="map-pin-dot"></div>
+                  <div>
+                    <div class="map-header-title">
+                      St Anthony's Grammar High School
+                    </div>
+                    <div class="map-header-sub">
+                      Dammaiguda, Keesara, Hyderabad
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=St+Anthony's+Grammar+High+School+Dammaiguda+Keesara+Hyderabad"
+                  target="_blank"
+                  class="map-open-btn"
+                >
+                  <i
+                    class="fa fa-arrow-up-right-from-square"
+                    style="font-size: 10px"
+                  ></i>
+                  Open
+                </a>
+              </div>
+              <div class="map-iframe-wrap">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.5!2d78.5803!3d17.5172!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb8f4c5b1d1a3b%3A0x8f3c2e5d4a7b6c9e!2sSt%20Anthony's%20Grammar%20High%20School%20-%20Best%20School%20in%20Dammaiguda%2C%20Secunderabad!5e1!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="School Location on Map"
+                >
+                </iframe>
+              </div>
+            </div> -->
+
+            <!-- Address Card -->
+            <div class="info-card">
+              <div class="info-icon"><i class="fa fa-location-dot"></i></div>
+              <div>
+                <div class="info-label">Address</div>
+                <div class="info-value">
+                 Mount Litera Zee School, Tangi<br>
+In front of OMFED Plant, Chandeswar<br>
+Po-Chandeswar, Via-Tangi, Dist-Khordha<br>
+Odisha, PIN-752023
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="info-card">
+              <div class="info-icon"><i class="fa fa-phone"></i></div>
+              <div>
+                <div class="info-label">Phone</div>
+                <div class="info-value">
+                  <a href="tel:9776633933">(+91) 9776633933</a> &nbsp;·&nbsp;
+                  <a href="tel:8984322061">8984322061</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Card -->
+            <div class="info-card">
+              <div class="info-icon"><i class="fa fa-envelope"></i></div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">
+                  <a href="mailto:thesaghs@gmail.com">mlzs.tangi@mountlitera.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social -->
+            <!-- <div class="or-divider">Follow Us</div> -->
+            <!-- <div class="social-row">
+              <a href="#" class="social-chip"
+                ><i class="fab fa-facebook-f" style="color: #1877f2"></i>
+                Facebook</a
+              >
+              <a href="#" class="social-chip"
+                ><i class="fab fa-instagram" style="color: #e1306c"></i>
+                Instagram</a
+              >
+              <a href="#" class="social-chip"
+                ><i class="fab fa-youtube" style="color: #ff0000"></i>
+                YouTube</a
+              >
+              <a href="#" class="social-chip"
+                ><i class="fab fa-whatsapp" style="color: #25d366"></i>
+                WhatsApp</a
+              >
+            </div> -->
+          </div>
+        </div>
+      </div>
+      <footer class="school-footer-section">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- COLUMN 1 (LOGO + ABOUT) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-brand">
+              <div class="school-footer-logo-wrap">
+                <img
+                  src="Assets/logos/whitelogo.png"
+                  alt="SAGHS Logo"
+                  class="school-footer-logo-img"
+                />
+              </div>
+
+              <p class="school-footer-text">
+                Welcome to MLZ Tangi. We are glad to have you around.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (GET IN TOUCH) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Get in Touch</h5>
+              <ul class="list-unstyled school-footer-contact">
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>
+                   in front of OMFED Plant, Chandeswar<br>
+Po-Chandeswar, Via-Tangi, Dist-Khordha<br>
+Odisha, PIN-752023
+                  </span>
+                </li>
+
+                <li>
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (USEFUL LINKS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Useful Links</h5>
+              <ul class="list-unstyled">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Class Schedule</a></li>
+                <li><a href="#">Teacher & Staff</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (WORKING HOURS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Working Hours</h5>
+
+              <div class="school-footer-hours">
+                <div class="hours-row">
+                  <span>Mon-Fri</span>
+                  <span>08:30-17:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Saturday</span>
+                  <span>08:30-16:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Sunday</span>
+                  <span class="closed">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-footer-divider"></div>
+
+        <!-- BOTTOM -->
+        <div class="text-center school-footer-bottom">
+          <p class="mb-0">
+           © 2018 MLZS Tangi 
+          </p>
+        </div>
+      </div>
+    </footer>
+    </section>
+
+    <!-- FOOTER: paste your existing footer here -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function handleSend() {
+        var name = document.getElementById("f-name").value.trim();
+        var email = document.getElementById("f-email").value.trim();
+        var msg = document.getElementById("f-msg").value.trim();
+        if (!name || !email || !msg) {
+          alert("Please fill in your name, email, and message.");
+          return;
+        }
+        var toast = document.getElementById("success-msg");
+        toast.style.display = "flex";
+        document.getElementById("f-name").value = "";
+        document.getElementById("f-email").value = "";
+        document.getElementById("f-phone").value = "";
+        document.getElementById("f-msg").value = "";
+        document.getElementById("f-subject").selectedIndex = 0;
+        setTimeout(function () {
+          toast.style.display = "none";
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>

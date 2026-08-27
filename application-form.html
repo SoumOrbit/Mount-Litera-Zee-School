@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application form</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+   <style>
+   .simple-registration-section{
+  background: #f7f7f7;
+  padding: 70px 0;
+}
+
+/* HEADING */
+.registration-heading{
+  margin-bottom: 35px;
+}
+
+.registration-heading h2{
+  font-size: 36px;
+  color: #07145f;
+  font-weight: 700;
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
+}
+
+.registration-heading p{
+  font-size: 16px;
+  color: #111;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.registration-heading a{
+  color: #b00000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* FORM BOX */
+.registration-form{
+  background: #fff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+/* LABEL */
+.registration-form label{
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+/* INPUT */
+.registration-form .form-control,
+.registration-form .form-select{
+  height: 45px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.registration-form .form-control:focus,
+.registration-form .form-select:focus{
+  border-color: #ff3b4a;
+  box-shadow: 0 0 0 3px rgba(255,59,74,0.12);
+}
+
+/* BUTTON */
+.registration-submit-btn{
+  margin-top: 30px;
+  background: #ff3b4a;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.registration-submit-btn:hover{
+  background: #07145f;
+}
+
+/* RESPONSIVE */
+/* TABLET */
+@media (max-width: 991px) {
+  .simple-registration-section {
+    padding: 60px 0;
+  }
+
+  .registration-heading {
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .registration-heading h2 {
+    font-size: 32px;
+  }
+
+  .registration-form {
+    padding: 30px 24px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .simple-registration-section {
+    padding: 45px 0;
+  }
+
+  .registration-heading {
+    margin-bottom: 28px;
+  }
+
+  .registration-heading h2 {
+    font-size: 28px;
+  }
+
+  .registration-heading p {
+    font-size: 15px;
+  }
+
+  .registration-form {
+    padding: 25px 18px;
+    border-radius: 16px;
+  }
+
+  .registration-form label {
+    font-size: 14px;
+  }
+
+  .registration-form .form-control,
+  .registration-form .form-select {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .registration-submit-btn {
+    width: 100%;
+    padding: 13px 20px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .simple-registration-section {
+    padding: 35px 0;
+  }
+
+  .registration-heading h2 {
+    font-size: 25px;
+  }
+
+  .registration-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .registration-form {
+    padding: 22px 14px;
+    border-radius: 14px;
+  }
+}
+ 
+  </style>
+  </head>
+  
+   <body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="ticker-label"
+            ><i class="fa fa-bullhorn"></i> Notice</span
+          >
+          <div class="ticker-track">
+            <div class="ticker-content">
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-contact">
+            <a href="tel:+919776633933"
+              ><i class="fa fa-phone-alt"></i><span>+919776633933</span></a
+            >
+            <div class="topbar-divider"></div>
+            <a href="mailto:info@vidyamandir.edu.in"
+              ><i class="fa fa-envelope"></i
+              ><span>info@mountliteraTangi.com</span></a
+            >
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-socials">
+            <a href="#" class="social-btn" title="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-btn" title="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="social-btn" title="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a href="#" class="social-btn" title="Twitter"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a href="#" class="social-btn" title="WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="index.html">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourschool.html">Our School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="zeeschool.html"
+                      >Mount Litera Zee School</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="Mission.html"
+                      >Our Mission</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="Vision.html"
+                      >Our vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html"
+                      >Principal Message</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="value.html"
+                      >Value Education</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admissions</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="guideline.html">Guidelines and Procedures</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="conduct.html">School Rules and Regulations</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html">Enquiry Form</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Why MLZS</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="whymlz.html"
+                      >Why MLZS</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="beyond-academic.html">Beyond Academics</a></li>
+                  <li><a class="dropdown-item" href="program.html">Programs</a></li>
+                  <li><a class="dropdown-item" href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                 
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Features and Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourcampus.html"
+                      >Our Campus</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href=""
+                      >Hi-tech Classes</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Sports</a></li>
+                   <li><a class="dropdown-item" href="#">Faculty</a></li>
+                    <li><a class="dropdown-item" href="#">School Timing</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Parent Corner</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Gallery</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="news.html"
+                      >News and Events</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Accolades</a></li>
+                   <li><a class="dropdown-item" href="school-calender.html">School Calender</a></li>
+                    <li><a class="dropdown-item" href="https://web.archive.org/web/20220328121428/https://innovasphere.com/tctracking/">View Issued TCS</a></li>
+                     
+                </ul>
+              </li>
+          
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link "
+                  href="career.html"
+                  role="button"
+                 
+                  aria-expanded="false"
+                  >Careers</a
+                >
+              
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link"
+                  href="https://web.archive.org/web/20220317050415/https://mlz.innovasphere.com/"
+                  role="button"
+                  aria-expanded="false"
+                  >Education Plus</a
+                >
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="contactus.html" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+
+   
+<section class="breadcrumb-section">
+  <div class="breadcrumb-overlay"></div>
+  <div class="container">
+    <div class="breadcrumb-wrapper">
+    
+      
+      <!-- Page Title -->
+      <div class="page-title-wrapper">
+        <h1 class="page-title">Enquiry Form</h1>
+        <p class="page-description">Apply now and take the first step toward quality education</p>
+      </div>
+      
+        <nav style="display: none;" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-house-door-fill"></i> Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-building"></i> About Us
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <i class="bi bi-flag-fill"></i> Our Campus
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+<br>
+
+<section class="simple-registration-section">
+  <div class="container-fluid px-lg-5">
+
+    <!-- HEADING -->
+    <div class="registration-heading">
+      <h2>Registration Form</h2>
+
+      <p>
+        If you share our vision of child centric education we would like to invite you join us.
+      </p>
+
+      <p>
+        For more details, write to us at 
+        <a href="mailto:mlzs.tangi@mountlitera.com">mlzs.tangi@mountlitera.com</a>
+        here. If your quest for a quality education matches our passion, get ready for a rewarding education that can transform your life.
+      </p>
+    </div>
+
+    <!-- FORM -->
+    <form class="registration-form">
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <label>Student's Name :</label>
+          <input type="text" class="form-control">
+        </div>
+
+        <div class="col-lg-6">
+          <label>Admission for which class :</label>
+          <select class="form-select">
+            <option>--Select--</option>
+            <option>NURSERY</option>
+            <option>JUNIOR KG</option>
+            <option>SENIOR KG</option>
+            <option>GRADE 1</option>
+            <option>GRADE 2</option>
+            <option>GRADE 3</option>
+            <option>GRADE 4</option>
+            <option>GRADE 5</option>
+            <option>GRADE 6</option>
+            <option>GRADE 7</option>
+            <option>GRADE 8</option>
+            <option>GRADE 9</option>
+            <option>GRADE 10</option>
+          </select>
+        </div>
+
+        <div class="col-lg-6">
+          <label>Student's Date of Birth :</label>
+          <input type="date" class="form-control">
+        </div>
+
+        <div class="col-lg-6">
+          <label>Admission for which year :</label>
+          <select class="form-select">
+            <option>--Select--</option>
+            <option>2025-26</option>
+            <option>2026-27</option>
+            <option>2027-28</option>
+          </select>
+        </div>
+
+        <div class="col-lg-6">
+          <label>Parent's Name :</label>
+          <input type="text" class="form-control">
+        </div>
+
+        <div class="col-lg-6">
+          <label>Email :</label>
+          <input type="email" class="form-control">
+        </div>
+
+        <div class="col-lg-6">
+          <label>Mobile :</label>
+          <input type="tel" class="form-control" placeholder="Enter 10 digit Mobile number">
+        </div>
+
+        <div class="col-lg-6">
+          <label>State :</label>
+          <select class="form-select">
+            <option>--Select--</option>
+            <option>Odisha</option>
+            <option>West Bengal</option>
+            <option>Jharkhand</option>
+            <option>Andhra Pradesh</option>
+            <option>Assam</option>
+             <option>Bihar</option>
+              <option>Kerala</option>
+               <option>Haryana</option>
+                <option>Gujarat</option>
+                 <option>Goa</option>
+                  <option>Delhi</option>
+          </select>
+        </div>
+
+        <div class="col-lg-6">
+          <label>City :</label>
+          <select class="form-select">
+            <option>--Select--</option>
+            <option>Tangi</option>
+            <option>Cuttack</option>
+            <option>Bhubaneswar</option>
+          </select>
+        </div>
+
+        <div class="col-lg-6">
+          <label>Source :</label>
+          <select class="form-select">
+            <option>-- Select --</option>
+            <option>Sibling studying in school</option>
+            <option>Friends / Neighbours</option>
+            <option>Hoarding</option>
+            <option>Newspaper / Magazine</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button type="submit" class="registration-submit-btn">
+        Submit Registration
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+
+
+
+
+
+<footer class="school-footer-section">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- COLUMN 1 (LOGO + ABOUT) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-brand">
+              <div class="school-footer-logo-wrap">
+                <img
+                  src="Assets/logos/whitelogo.png"
+                  alt="SAGHS Logo"
+                  class="school-footer-logo-img"
+                />
+              </div>
+
+              <p class="school-footer-text">
+                Welcome to MLZ Tangi. We are glad to have you around.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (GET IN TOUCH) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Get in Touch</h5>
+              <ul class="list-unstyled school-footer-contact">
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>
+                   in front of OMFED Plant, Chandeswar<br>
+Po-Chandeswar, Via-Tangi, Dist-Khordha<br>
+Odisha, PIN-752023
+                  </span>
+                </li>
+
+                <li>
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (USEFUL LINKS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Useful Links</h5>
+              <ul class="list-unstyled">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Class Schedule</a></li>
+                <li><a href="#">Teacher & Staff</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (WORKING HOURS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Working Hours</h5>
+
+              <div class="school-footer-hours">
+                <div class="hours-row">
+                  <span>Mon-Fri</span>
+                  <span>08:30-17:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Saturday</span>
+                  <span>08:30-16:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Sunday</span>
+                  <span class="closed">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-footer-divider"></div>
+
+        <!-- BOTTOM -->
+        <div class="text-center school-footer-bottom">
+          <p class="mb-0">
+           © 2018 MLZS Tangi 
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp & Call Buttons - Right Side -->
+    <a
+      href="https://wa.me/919876543210?text=Hi%21%20I%20want%20to%20know%20more%20about%20admissions"
+      class="floating-whatsapp"
+      target="_blank"
+      data-tooltip="WhatsApp Us"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

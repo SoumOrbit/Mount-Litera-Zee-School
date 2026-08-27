@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Calendar</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+     <style>
+
+    /* Calendar Container */
+    .calendar-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* Header Section */
+    .calendar-header {
+      background: linear-gradient(135deg, #0a1c4e 0%, #0f2a6b 100%);
+      padding: 30px 30px 25px;
+      color: white;
+    }
+
+    .calendar-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calendar-header h1 i {
+      color: #ffc107;
+      font-size: 32px;
+    }
+
+    .calendar-header p {
+      opacity: 0.85;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* Controls */
+    .calendar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: flex-end;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .control-group select {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      background: white;
+      color: #0a1c4e;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .control-group select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .show-btn {
+      background: #e3342f;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .show-btn:hover {
+      background: #ff5a3c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(227, 52, 47, 0.4);
+    }
+
+    /* Print & Export Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-left: 15px;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Weekday Header */
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #0a1c4e;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .weekday {
+      padding: 18px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .weekday:last-child {
+      border-right: none;
+    }
+
+    .weekday.sunday {
+      background: #e3342f;
+      color: white;
+      border-radius: 0;
+    }
+
+    /* Calendar Grid */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    /* Fade animation for month change */
+    .calendar-grid.fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Calendar Day Cell */
+    .calendar-day {
+      min-height: 130px;
+      padding: 12px 8px;
+      border: 1px solid #eef2f7;
+      background: white;
+      transition: all 0.25s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .calendar-day:hover {
+      background: #fef5f3;
+      transform: scale(1.01);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+    }
+
+    .calendar-day.other-month {
+      background: #fafbfc;
+      color: #cbd5e0;
+    }
+
+    .calendar-day.other-month .day-number {
+      color: #cbd5e0;
+    }
+
+    /* Today Highlight */
+    .calendar-day.today {
+      background: linear-gradient(135deg, #fff5f0, #ffe8e6);
+      border: 2px solid #e3342f;
+      position: relative;
+    }
+
+    .calendar-day.today::before {
+      content: 'Today';
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      background: #e3342f;
+      color: white;
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 800;
+      z-index: 3;
+    }
+
+    .day-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0a1c4e;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    /* Event Badges */
+    .event-badge {
+      display: block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      margin: 4px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .event-badge:hover {
+      transform: translateX(3px);
+      filter: brightness(0.95);
+    }
+
+    .event-holiday {
+      background: #e3342f;
+      color: white;
+      border-left: 3px solid #ffc107;
+    }
+
+    .event-exam {
+      background: #0a1c4e;
+      color: white;
+      border-left: 3px solid #ffc107;
+    }
+
+    .event-event {
+      background: #28a745;
+      color: white;
+      border-left: 3px solid #ffc107;
+    }
+
+    .event-deadline {
+      background: #ff9800;
+      color: white;
+      border-left: 3px solid #0a1c4e;
+    }
+
+    /* Note Section */
+    .calendar-note {
+      padding: 20px 30px;
+      background: #f8faff;
+      border-top: 1px solid #eef2f7;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #718096;
+    }
+
+    .calendar-note i {
+      color: #e3342f;
+      font-size: 16px;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .event-modal {
+      background: white;
+      border-radius: 24px;
+      width: 90%;
+      max-width: 450px;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #0a1c4e, #0f2a6b);
+      color: white;
+      padding: 20px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+      transition: opacity 0.2s;
+    }
+
+    .modal-close:hover {
+      opacity: 0.7;
+    }
+
+    .modal-body {
+      padding: 20px 25px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .modal-event-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8faff;
+      border-radius: 14px;
+      border-left: 4px solid;
+      transition: transform 0.2s;
+    }
+
+    .modal-event-item:hover {
+      transform: translateX(5px);
+    }
+
+    .modal-event-item.event-holiday { border-left-color: #e3342f; }
+    .modal-event-item.event-exam { border-left-color: #0a1c4e; }
+    .modal-event-item.event-event { border-left-color: #28a745; }
+    .modal-event-item.event-deadline { border-left-color: #ff9800; }
+
+    .modal-event-icon {
+      font-size: 28px;
+    }
+
+    .modal-event-details {
+      flex: 1;
+    }
+
+    .modal-event-details strong {
+      display: block;
+      color: #0a1c4e;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .modal-event-type {
+      font-size: 11px;
+      font-weight: 800;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .no-events {
+      text-align: center;
+      padding: 30px;
+      color: #cbd5e0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      body {
+        padding: 20px 15px;
+      }
+      
+      .calendar-day {
+        min-height: 100px;
+        padding: 8px 5px;
+      }
+      
+      .day-number {
+        font-size: 14px;
+      }
+      
+      .event-badge {
+        font-size: 9px;
+        padding: 3px 5px;
+        white-space: normal;
+        word-break: break-word;
+      }
+      
+      .weekday {
+        font-size: 12px;
+        padding: 12px 5px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .calendar-header {
+        padding: 20px;
+      }
+      
+      .calendar-header h1 {
+        font-size: 24px;
+      }
+      
+      .calendar-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .show-btn {
+        margin-left: 0;
+        justify-content: center;
+      }
+      
+      .action-buttons {
+        margin-left: 0;
+        justify-content: center;
+      }
+      
+      .calendar-day {
+        min-height: 80px;
+      }
+      
+      .event-badge {
+        display: none;
+      }
+      
+      .calendar-day:hover .event-badge {
+        display: block;
+        position: absolute;
+        bottom: 5px;
+        left: 5px;
+        right: 5px;
+        font-size: 8px;
+      }
+      
+      .weekday {
+        font-size: 10px;
+        padding: 8px 3px;
+      }
+    }
+
+    @media print {
+      .calendar-controls, .action-buttons, .show-btn, .calendar-note, .modal-overlay {
+        display: none;
+      }
+      
+      .calendar-container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      
+      .calendar-day {
+        break-inside: avoid;
+      }
+    }
+  </style>
+  </head>
+  
+  <body>
+     <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="ticker-label"
+            ><i class="fa fa-bullhorn"></i> Notice</span
+          >
+          <div class="ticker-track">
+            <div class="ticker-content">
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+              <span
+                ><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply
+                Now!</span
+              >
+              <span
+                ><i class="fa fa-trophy"></i>Our students won State Science
+                Olympiad 🏆</span
+              >
+              <span
+                ><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th
+                May 2025</span
+              >
+              <span
+                ><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for
+                3rd May</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-contact">
+            <a href="tel:+919776633933"
+              ><i class="fa fa-phone-alt"></i><span>+919776633933</span></a
+            >
+            <div class="topbar-divider"></div>
+            <a href="mailto:info@vidyamandir.edu.in"
+              ><i class="fa fa-envelope"></i
+              ><span>info@mountliteraTangi.com</span></a
+            >
+          </div>
+          <div class="topbar-divider"></div>
+          <div class="topbar-socials">
+            <a href="#" class="social-btn" title="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-btn" title="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="social-btn" title="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
+            <a href="#" class="social-btn" title="Twitter"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a href="#" class="social-btn" title="WhatsApp"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="index.html">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourschool.html">Our School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="zeeschool.html"
+                      >Mount Litera Zee School</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="Mission.html"
+                      >Our Mission</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="Vision.html"
+                      >Our vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html"
+                      >Principal Message</a
+                    >
+                  </li>
+                   <li>
+                    <a class="dropdown-item" href="value.html"
+                      >Value Education</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admissions</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="guideline.html">Guidelines and Procedures</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="conduct.html">School Rules and Regulations</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html">Enquiry Form</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Why MLZS</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="whymlz.html"
+                      >Why MLZS</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="beyond-academic.html">Beyond Academics</a></li>
+                  <li><a class="dropdown-item" href="program.html">Programs</a></li>
+                  <li><a class="dropdown-item" href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                 
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Features and Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="ourcampus.html"
+                      >Our Campus</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href=""
+                      >Hi-tech Classes</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Sports</a></li>
+                   <li><a class="dropdown-item" href="#">Faculty</a></li>
+                    <li><a class="dropdown-item" href="#">School Timing</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Parent Corner</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Gallery</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="news.html"
+                      >News and Events</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Accolades</a></li>
+                   <li><a class="dropdown-item" href="school-calender.html">School Calender</a></li>
+                    <li><a class="dropdown-item" href="https://web.archive.org/web/20220328121428/https://innovasphere.com/tctracking/">View Issued TCS</a></li>
+                     
+                </ul>
+              </li>
+          
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link "
+                  href="career.html"
+                  role="button"
+                 
+                  aria-expanded="false"
+                  >Careers</a
+                >
+              
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link"
+                  href="https://web.archive.org/web/20220317050415/https://mlz.innovasphere.com/"
+                  role="button"
+                  aria-expanded="false"
+                  >Education Plus</a
+                >
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="contactus.html" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>(+91) 9776633933 | 8984322061</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>mlzs.tangi@mountlitera.com</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+
+<!-- Breadcrumb Section -->
+<section class="breadcrumb-section">
+  <div class="breadcrumb-overlay"></div>
+  <div class="container">
+    <div class="breadcrumb-wrapper">
+    
+      
+      <!-- Page Title -->
+      <div class="page-title-wrapper">
+        <h1 class="page-title">Our Programs</h1>
+        <p class="page-description">Discover excellence in education with state-of-the-art facilities</p>
+      </div>
+      
+        <nav style="display: none;" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-house-door-fill"></i> Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-building"></i> About Us
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <i class="bi bi-flag-fill"></i> Our Campus
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+<br>
+<div class="calendar-container">
+  <!-- Header -->
+  <div class="calendar-header">
+    <h1>
+      <i class="fas fa-calendar-alt"></i>
+      Academic Calendar
+    </h1>
+    <p>Stay updated with important academic events, exams, and holidays</p>
+    
+    <div class="calendar-controls">
+      <div class="control-group">
+        <label><i class="fas fa-calendar-month"></i> Month</label>
+        <select id="monthSelect">
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3" selected>April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+      </div>
+      
+      <div class="control-group">
+        <label><i class="fas fa-calendar-year"></i> Year</label>
+        <select id="yearSelect">
+          <!-- Years will be populated by JS -->
+        </select>
+      </div>
+      
+      <button class="show-btn" id="showCalendarBtn">
+        <i class="fas fa-calendar-check"></i> Show Calendar
+      </button>
+      
+      <div class="action-buttons">
+        <button class="action-btn" id="printCalendarBtn">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button class="action-btn" id="exportPdfBtn">
+          <i class="fas fa-file-pdf"></i> Export PDF
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Weekday Headers -->
+  <div class="weekdays">
+    <div class="weekday sunday">Sunday</div>
+    <div class="weekday">Monday</div>
+    <div class="weekday">Tuesday</div>
+    <div class="weekday">Wednesday</div>
+    <div class="weekday">Thursday</div>
+    <div class="weekday">Friday</div>
+    <div class="weekday">Saturday</div>
+  </div>
+  
+  <!-- Calendar Grid -->
+  <div class="calendar-grid" id="calendarGrid"></div>
+  
+  <!-- Note Section -->
+  <div class="calendar-note">
+    <i class="fas fa-info-circle"></i>
+    <span>*Note: These are tentative dates only. May change at any time.</span>
+  </div>
+</div>
+
+
+    <footer class="school-footer-section">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- COLUMN 1 (LOGO + ABOUT) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-brand">
+              <div class="school-footer-logo-wrap">
+                <img
+                  src="Assets/logos/whitelogo.png"
+                  alt="SAGHS Logo"
+                  class="school-footer-logo-img"
+                />
+              </div>
+
+              <p class="school-footer-text">
+                St.Anthony's Grammar High School has been rendering its services
+                for more than a decade. We are happy to declare it was a
+                wonderful experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- COLUMN 2 (GET IN TOUCH) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Get in Touch</h5>
+              <ul class="list-unstyled school-footer-contact">
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>
+                    8 - 315, Dwarakapuri Colony,<br />
+                    Dammaiguda, Keesara,<br />
+                    Hyderabad
+                  </span>
+                </li>
+
+                <li>
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>8125076632, 9000062255</span>
+                </li>
+
+                <li>
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>thesaghs@gmail.com</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 3 (USEFUL LINKS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Useful Links</h5>
+              <ul class="list-unstyled">
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Class Schedule</a></li>
+                <li><a href="#">Teacher & Staff</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Privacy policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- COLUMN 4 (WORKING HOURS) -->
+          <div class="col-lg-3 col-md-6">
+            <div class="school-footer-widget">
+              <h5>Working Hours</h5>
+
+              <div class="school-footer-hours">
+                <div class="hours-row">
+                  <span>Mon-Fri</span>
+                  <span>08:30-17:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Saturday</span>
+                  <span>08:30-16:00</span>
+                </div>
+
+                <div class="hours-row">
+                  <span>Sunday</span>
+                  <span class="closed">Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-footer-divider"></div>
+
+        <!-- BOTTOM -->
+        <div class="text-center school-footer-bottom">
+          <p class="mb-0">
+            All Rights Reserved to St.Anthony's Grammar High School
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp & Call Buttons - Right Side -->
+    <a
+      href="https://wa.me/919876543210?text=Hi%21%20I%20want%20to%20know%20more%20about%20admissions"
+      class="floating-whatsapp"
+      target="_blank"
+      data-tooltip="WhatsApp Us"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+      // Back to Top Button Logic
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+<script>
+  // ==================== EVENT DATA ====================
+  const eventsData = {
+    // April 2026 Events
+    "2026-4-1": [{ name: "School Reopens", type: "event" }],
+    "2026-4-2": [{ name: "Orientation Day", type: "event" }],
+    "2026-4-5": [{ name: "Sunday Holiday", type: "holiday" }],
+    "2026-4-6": [{ name: "Unit Test - Mathematics", type: "exam" }],
+    "2026-4-7": [{ name: "Unit Test - Science", type: "exam" }],
+    "2026-4-8": [{ name: "Unit Test - English", type: "exam" }],
+    "2026-4-10": [{ name: "Good Friday", type: "holiday" }],
+    "2026-4-12": [{ name: "Sunday Holiday", type: "holiday" }],
+    "2026-4-14": [{ name: "PTA Meeting", type: "event" }],
+    "2026-4-15": [{ name: "Fee Submission Deadline", type: "deadline" }],
+    "2026-4-18": [{ name: "Science Exhibition", type: "event" }],
+    "2026-4-19": [{ name: "Sunday Holiday", type: "holiday" }],
+    "2026-4-20": [{ name: "Parent-Teacher Meet", type: "event" }],
+    "2026-4-22": [{ name: "Earth Day Celebration", type: "event" }],
+    "2026-4-25": [{ name: "Sports Day Prelims", type: "event" }],
+    "2026-4-26": [{ name: "Sunday Holiday", type: "holiday" }],
+    "2026-4-28": [{ name: "Monthly Test - Hindi", type: "exam" }],
+    "2026-4-29": [{ name: "Monthly Test - Social Studies", type: "exam" }],
+    "2026-4-30": [{ name: "Monthly Test - Computer Science", type: "exam" }],
+    
+    // Sample events for other months (demonstration)
+    "2026-5-1": [{ name: "Labor Day Holiday", type: "holiday" }],
+    "2026-5-5": [{ name: "Mid-Term Exams Start", type: "exam" }],
+    "2026-5-25": [{ name: "Memorial Day", type: "holiday" }],
+    "2026-6-15": [{ name: "Summer Break Begins", type: "holiday" }],
+    "2026-8-15": [{ name: "Independence Day", type: "holiday" }],
+    "2026-9-5": [{ name: "Teachers' Day", type: "event" }],
+    "2026-10-2": [{ name: "Gandhi Jayanti", type: "holiday" }],
+    "2026-10-15": [{ name: "Diwali Break", type: "holiday" }],
+    "2026-12-25": [{ name: "Christmas Holiday", type: "holiday" }]
+  };
+
+  // Get events for a specific date
+  function getEventsForDate(year, month, day) {
+    const dateKey = `${year}-${month + 1}-${day}`;
+    return eventsData[dateKey] || [];
+  }
+
+  // Add or update event (for future enhancement)
+  function addEvent(year, month, day, eventName, eventType) {
+    const dateKey = `${year}-${month + 1}-${day}`;
+    if (!eventsData[dateKey]) {
+      eventsData[dateKey] = [];
+    }
+    eventsData[dateKey].push({ name: eventName, type: eventType });
+  }
+
+  // ==================== CALENDAR GENERATION ====================
+  let currentYear = 2026;
+  let currentMonth = 3; // April (0-indexed)
+
+  function generateCalendar(year, month) {
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const startingDay = firstDay.getDay(); // 0 = Sunday
+    const daysInMonth = lastDay.getDate();
+    
+    // Get previous month's days
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    
+    const calendarGrid = document.getElementById('calendarGrid');
+    calendarGrid.innerHTML = '';
+    calendarGrid.classList.remove('fade-in');
+    void calendarGrid.offsetWidth; // Force reflow
+    calendarGrid.classList.add('fade-in');
+    
+    const today = new Date();
+    const isCurrentMonth = (today.getFullYear() === year && today.getMonth() === month);
+    const todayDate = today.getDate();
+    
+    let date = 1;
+    let nextMonthDate = 1;
+    
+    // Generate 42 cells (6 rows × 7 days)
+    for (let i = 0; i < 42; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'calendar-day';
+      
+      let dayNumber;
+      let isOtherMonth = false;
+      let actualMonth = month;
+      let actualYear = year;
+      
+      // Previous month days
+      if (i < startingDay) {
+        dayNumber = prevMonthLastDay - (startingDay - i) + 1;
+        isOtherMonth = true;
+        actualMonth = month - 1;
+        if (actualMonth < 0) {
+          actualMonth = 11;
+          actualYear = year - 1;
+        }
+        cell.classList.add('other-month');
+      }
+      // Current month days
+      else if (date <= daysInMonth) {
+        dayNumber = date;
+        date++;
+      }
+      // Next month days
+      else {
+        dayNumber = nextMonthDate;
+        nextMonthDate++;
+        isOtherMonth = true;
+        actualMonth = month + 1;
+        if (actualMonth > 11) {
+          actualMonth = 0;
+          actualYear = year + 1;
+        }
+        cell.classList.add('other-month');
+      }
+      
+      // Add day number
+      const daySpan = document.createElement('div');
+      daySpan.className = 'day-number';
+      daySpan.textContent = dayNumber;
+      cell.appendChild(daySpan);
+      
+      // Highlight today
+      if (isCurrentMonth && !isOtherMonth && dayNumber === todayDate) {
+        cell.classList.add('today');
+      }
+      
+      // Add events for current month dates only
+      if (!isOtherMonth) {
+        const events = getEventsForDate(year, month, dayNumber);
+        events.forEach(event => {
+          const eventBadge = document.createElement('div');
+          eventBadge.className = `event-badge event-${event.type}`;
+          eventBadge.textContent = event.name.length > 25 ? event.name.substring(0, 22) + '...' : event.name;
+          
+          // Tooltip on hover
+          eventBadge.title = `${event.name} (${event.type.toUpperCase()})`;
+          
+          cell.appendChild(eventBadge);
+        });
+        
+        // Add click event to show modal
+        if (events.length > 0) {
+          cell.style.cursor = 'pointer';
+          cell.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('event-badge')) {
+              showEventModal(year, month, dayNumber, events);
+            }
+          });
+        }
+      }
+      
+      calendarGrid.appendChild(cell);
+    }
+  }
+
+  // ==================== MODAL FUNCTION ====================
+  function showEventModal(year, month, dayNumber, events) {
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                        'July', 'August', 'September', 'October', 'November', 'December'];
+    
+    const modalHtml = `
+      <div class="modal-overlay" id="eventModal">
+        <div class="event-modal">
+          <div class="modal-header">
+            <h3><i class="fas fa-calendar-day"></i> ${monthNames[month]} ${dayNumber}, ${year}</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+          </div>
+          <div class="modal-body">
+            ${events.map(event => `
+              <div class="modal-event-item event-${event.type}">
+                <div class="modal-event-icon">
+                  ${event.type === 'holiday' ? '🎉' : event.type === 'exam' ? '📝' : event.type === 'event' ? '🎪' : '⏰'}
+                </div>
+                <div class="modal-event-details">
+                  <strong>${event.name}</strong>
+                  <div class="modal-event-type">${event.type.toUpperCase()}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    
+    // Close on overlay click
+    document.getElementById('eventModal').addEventListener('click', (e) => {
+      if (e.target.id === 'eventModal') closeModal();
+    });
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('eventModal');
+    if (modal) modal.remove();
+  }
+
+  // Make closeModal globally available
+  window.closeModal = closeModal;
+
+  // ==================== POPULATE YEAR SELECTOR ====================
+  function populateYearSelect() {
+    const yearSelect = document.getElementById('yearSelect');
+    const currentYear = new Date().getFullYear();
+    for (let year = currentYear - 2; year <= currentYear + 5; year++) {
+      const option = document.createElement('option');
+      option.value = year;
+      option.textContent = year;
+      if (year === 2026) option.selected = true;
+      yearSelect.appendChild(option);
+    }
+  }
+
+  // ==================== UPDATE CALENDAR ====================
+  function updateCalendar() {
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    
+    currentMonth = parseInt(monthSelect.value);
+    currentYear = parseInt(yearSelect.value);
+    
+    generateCalendar(currentYear, currentMonth);
+  }
+
+  // ==================== PRINT CALENDAR ====================
+  function printCalendar() {
+    window.print();
+  }
+
+  // ==================== EXPORT AS PDF ====================
+  function exportAsPDF() {
+    // Simple print-based PDF export (user can save as PDF)
+    const originalTitle = document.title;
+    document.title = `Academic_Calendar_${currentYear}_${currentMonth + 1}`;
+    window.print();
+    document.title = originalTitle;
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  document.getElementById('showCalendarBtn').addEventListener('click', updateCalendar);
+  document.getElementById('printCalendarBtn').addEventListener('click', printCalendar);
+  document.getElementById('exportPdfBtn').addEventListener('click', exportAsPDF);
+  
+  // Month/Year change also triggers calendar update
+  document.getElementById('monthSelect').addEventListener('change', updateCalendar);
+  document.getElementById('yearSelect').addEventListener('change', updateCalendar);
+
+  // ==================== INITIALIZATION ====================
+  populateYearSelect();
+  generateCalendar(2026, 3); // April 2026
+
+  // Add window resize handler for responsive adjustments
+  window.addEventListener('resize', () => {
+    // Re-render to adjust any dynamic elements (optional)
+    generateCalendar(currentYear, currentMonth);
+  });
+</script>
+    <script src="js/school.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

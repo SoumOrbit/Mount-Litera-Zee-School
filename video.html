@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<style>
+ 
+
+       /* Video Gallery Container */
+    .video-gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .gallery-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: #0a1c4e;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .gallery-header h1 i {
+      color: #e3342f;
+      font-size: 42px;
+    }
+
+    .gallery-header p {
+      color: #718096;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      background: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .breadcrumb a {
+      color: #0a1c4e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .breadcrumb a:hover {
+      color: #e3342f;
+    }
+
+    .breadcrumb i {
+      color: #e3342f;
+      font-size: 12px;
+    }
+
+    .breadcrumb span {
+      color: #e3342f;
+      font-weight: 700;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group label {
+      font-weight: 800;
+      color: #0a1c4e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group label i {
+      color: #e3342f;
+    }
+
+    .category-dropdown {
+      padding: 12px 20px;
+      border: 2px solid #eef2f7;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 180px;
+    }
+
+    .category-dropdown:hover,
+    .category-dropdown:focus {
+      border-color: #e3342f;
+      outline: none;
+    }
+
+    .results-count {
+      font-size: 14px;
+      color: #718096;
+      font-weight: 600;
+    }
+
+    .results-count span {
+      color: #e3342f;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    /* Video Card */
+    .video-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: #0a1c4e;
+      cursor: pointer;
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .video-card:hover .video-thumbnail {
+      transform: scale(1.05);
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(227, 52, 47, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      opacity: 0.9;
+    }
+
+    .play-button i {
+      color: white;
+      font-size: 24px;
+      margin-left: 4px;
+    }
+
+    .video-card:hover .play-button {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #e3342f;
+      box-shadow: 0 0 20px rgba(227, 52, 47, 0.5);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 28, 78, 0.9);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-info {
+      padding: 15px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      color: #0a1c4e;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: #cbd5e0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-views {
+      font-size: 11px;
+      color: #e3342f;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 60px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .page-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #eef2f7;
+      background: white;
+      color: #0a1c4e;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .page-btn.active {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-numbers {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-number {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #eef2f7;
+      background: white;
+      color: #0a1c4e;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-number:hover {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    .page-number.active {
+      background: #e3342f;
+      border-color: #e3342f;
+      color: white;
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
+      color: #cbd5e0;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .video-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+      cursor: pointer;
+    }
+
+    .video-modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+      background: #000;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .video-modal-iframe {
+      width: 800px;
+      height: 450px;
+      border: none;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .video-modal-close:hover {
+      transform: scale(1.1);
+    }
+
+    .video-modal-caption {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 60px;
+      background: white;
+      border-radius: 20px;
+      grid-column: 1/-1;
+    }
+
+    .no-results i {
+      font-size: 60px;
+      color: #cbd5e0;
+      margin-bottom: 20px;
+    }
+
+    .no-results h3 {
+      color: #0a1c4e;
+      margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 15px;
+      }
+      
+      .gallery-header h1 {
+        font-size: 28px;
+      }
+      
+      .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-group {
+        justify-content: space-between;
+      }
+      
+      .category-dropdown {
+        width: 100%;
+      }
+      
+      .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+      }
+      
+      .page-btn, .page-number {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+      }
+      
+      .video-modal-iframe {
+        width: 95vw;
+        height: 54vw;
+      }
+      
+      .play-button {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .play-button i {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .video-thumbnail {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+   
+ <!-- TOP BAR (Desktop only - hidden on mobile) -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="ticker-label"><i class="fa fa-bullhorn"></i> News</span>
+        <div class="ticker-track">
+          <div class="ticker-content">
+            <span><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply Now!</span>
+            <span><i class="fa fa-trophy"></i>Our students won State Science Olympiad 🏆</span>
+            <span><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th May 2025</span>
+            <span><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for 3rd May</span>
+            <span><i class="fa fa-star"></i>Admissions Open 2025–26 — Apply Now!</span>
+            <span><i class="fa fa-trophy"></i>Our students won State Science Olympiad 🏆</span>
+            <span><i class="fa fa-calendar-check"></i>Annual Sports Day — 15th May 2025</span>
+            <span><i class="fa fa-bell"></i>Parent-Teacher Meeting scheduled for 3rd May</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-contact">
+          <a href="tel:+919876543210"><i class="fa fa-phone-alt"></i><span>+91 98765 43210</span></a>
+          <div class="topbar-divider"></div>
+          <a href="mailto:info@vidyamandir.edu.in"><i class="fa fa-envelope"></i><span>info@vidyamandir.edu.in</span></a>
+        </div>
+        <div class="topbar-divider"></div>
+        <div class="topbar-socials">
+          <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+   <section class="kids-navbar-wrap" id="mainNav">
+      <div class="container-fluid px-lg-4 px-3">
+        <nav class="navbar navbar-expand-lg photo-navbar">
+          <!-- LOGO with IMAGE -->
+          <a class="kids-brand" href="index.html">
+            <img
+              src="Assets/logos/with background.png"
+              alt="Vidya Mandir Logo"
+              class="logo-image"
+            />
+          </a>
+
+          <!-- HAMBURGER TOGGLER -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#kidsNavbar"
+            aria-controls="kidsNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <div class="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-center"
+            id="kidsNavbar"
+          >
+            <ul class="navbar-nav align-items-lg-center ms-auto me-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="/index.html">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >About Us</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="overview.html">Overview</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="vision.html"
+                      >Mission &amp; Vision</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="philosophy.html"
+                      >Philosophy</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="disclosures.html"
+                      >Mandatory Disclosures</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Core Team</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="director.html">Director</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="head.html">Head of School</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="chairmain.html">Chairman</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="faculty.html">Faculty</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Facilities</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="playground.html"
+                      >Play Ground</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Indoor Games</a></li>
+                  <li><a class="dropdown-item" href="#">Laboratories</a></li>
+                  <li><a class="dropdown-item" href="#">Library</a></li>
+                  <li><a class="dropdown-item" href="#">Arts</a></li>
+                  <li>
+                    <a class="dropdown-item" href="#">Dance &amp; Music</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#">Skating</a></li>
+                  <li><a class="dropdown-item" href="#">Transport</a></li>
+                  <li><a class="dropdown-item" href="#">More Facilities</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Academics</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="curriculum.html"
+                      >CBSE Curriculum</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="academic-calender.html"
+                      >Academic Calendar</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Exam Schedule</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >School Life</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="#">Community Services</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#"
+                      >Co-curricular Activities</a
+                    >
+                  </li>
+                  <li><a class="dropdown-item" href="#">Student Council</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="career.html">Career</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Admission</a
+                >
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="guideline.html">Guidelines</a></li>
+                  <li><a class="dropdown-item" href="procedure.html">Procedure</a></li>
+                  <li><a class="dropdown-item" href="conduct.html">Code of Conduct</a></li>
+                  <li>
+                    <a class="dropdown-item" href="application-form.html"
+                      >Apply Online</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Gallery</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a class="dropdown-item" href="photo.html">Photos</a>
+                  </li>
+                  <li><a class="dropdown-item" href="video.html">Videos</a></li>
+                  <li>
+                    <a class="dropdown-item" href="#">School Newsletter</a>
+                  </li>
+                  <li><a class="dropdown-item" href="#">School Events</a></li>
+                </ul>
+              </li>
+
+              <!-- Mobile CTA Button (inside nav) -->
+              <li class="nav-item d-lg-none kids-mobile-login">
+                <a href="#" class="kids-login-btn"
+                  ><i class="fa fa-paper-plane"></i> Contact Us</a
+                >
+              </li>
+            </ul>
+
+            <!-- 📱 MOBILE EXTRAS: Social Media Icons + Phone & Email (inside hamburger menu) -->
+            <div class="mobile-menu-extras">
+              <div class="mobile-contact-block">
+                <a href="tel:+919876543210" class="mobile-contact-item">
+                  <i class="fa fa-phone-alt"></i>
+                  <span>+91 98765 43210</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+                <a
+                  href="mailto:info@vidyamandir.edu.in"
+                  class="mobile-contact-item"
+                >
+                  <i class="fa fa-envelope"></i>
+                  <span>info@vidyamandir.edu.in</span>
+                  <i
+                    class="fa fa-chevron-right"
+                    style="font-size: 12px; color: #aaa"
+                  ></i>
+                </a>
+              </div>
+              <div class="mobile-social-block">
+                <div class="mobile-social-title">Follow Us</div>
+                <div class="mobile-social-icons-group">
+                  <a href="#" class="mobile-social-icon" title="Facebook"
+                    ><i class="fab fa-facebook-f"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Instagram"
+                    ><i class="fab fa-instagram"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="YouTube"
+                    ><i class="fab fa-youtube"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="Twitter"
+                    ><i class="fab fa-x-twitter"></i
+                  ></a>
+                  <a href="#" class="mobile-social-icon" title="WhatsApp"
+                    ><i class="fab fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Contact button -->
+          <a href="contactus.html" class="kids-login-btn desktop-login">
+            <i class="fa fa-paper-plane"></i> Contact Us
+          </a>
+        </nav>
+      </div>
+    </section>
+
+<!-- Breadcrumb Section -->
+<section class="breadcrumb-section">
+  <div class="breadcrumb-overlay"></div>
+  <div class="container">
+    <div class="breadcrumb-wrapper">
+    
+      
+      <!-- Page Title -->
+      <div class="page-title-wrapper">
+        <h1 class="page-title">Our Campus</h1>
+        <p class="page-description">Discover excellence in education with state-of-the-art facilities</p>
+      </div>
+      
+        <nav style="display: none;" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-house-door-fill"></i> Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a href="#" class="breadcrumb-link">
+              <i class="bi bi-building"></i> About Us
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <i class="bi bi-flag-fill"></i> Our Campus
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+<br>
+<div class="video-gallery-container">
+  <!-- Breadcrumb -->
+  <div style="text-align: center;">
+    
+  </div>
+
+  <!-- Header -->
+  <div class="gallery-header">
+    <h1>
+      <i class="fas fa-video"></i>
+      Our Video Gallery
+    </h1>
+    <p>Watch memorable moments, events, and activities from our school</p>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label><i class="fas fa-filter"></i> Filter by Category:</label>
+      <select id="categoryFilter" class="category-dropdown">
+        <option value="all">🎬 All Videos</option>
+        <option value="events">🎪 School Events</option>
+        <option value="sports">🏆 Sports Day</option>
+        <option value="academic">📚 Academic Activities</option>
+        <option value="cultural">🎭 Cultural Programs</option>
+        <option value="achievements">🏅 Achievements</option>
+        <option value="virtual">🖥️ Virtual Tour</option>
+      </select>
+    </div>
+    <div class="results-count">
+      <i class="fas fa-video"></i> Showing <span id="totalCount">0</span> videos
+    </div>
+  </div>
+
+  <!-- Video Grid -->
+  <div id="videoGrid" class="video-grid"></div>
+
+  <!-- Pagination -->
+  <div id="pagination" class="pagination"></div>
+</div>
+
+
+
+
+<a href="https://wa.me/919876543210?text=Hi%21%20I%20want%20to%20know%20more%20about%20admissions" class="floating-whatsapp" target="_blank" data-tooltip="WhatsApp Us">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer class="school-footer-section">
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- COLUMN 1 (LOGO + ABOUT) -->
+      <div class="col-lg-3 col-md-6">
+        <div class="school-footer-brand">
+
+          <div class="school-footer-logo-wrap">
+            <img src="Assets/logos/white Background.png" alt="SAGHS Logo" class="school-footer-logo-img">
+          </div>
+
+          <p class="school-footer-text">
+            St.Anthony's Grammar High School has been rendering its services for more than a decade.
+            We are happy to declare it was a wonderful experience.
+          </p>
+        </div>
+      </div>
+
+      <!-- COLUMN 2 (GET IN TOUCH) -->
+      <div class="col-lg-3 col-md-6">
+        <div class="school-footer-widget">
+          <h5>Get in Touch</h5>
+          <ul class="list-unstyled school-footer-contact">
+
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>
+                8 - 315, Dwarakapuri Colony,<br>
+                Dammaiguda, Keesara,<br>
+                Hyderabad
+              </span>
+            </li>
+
+            <li>
+             <i class="bi bi-telephone-fill"></i>
+              <span>8125076632, 9000062255</span>
+            </li>
+
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <span>thesaghs@gmail.com</span>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+
+      <!-- COLUMN 3 (USEFUL LINKS) -->
+      <div class="col-lg-3 col-md-6">
+        <div class="school-footer-widget">
+          <h5>Useful Links</h5>
+          <ul class="list-unstyled">
+
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Class Schedule</a></li>
+            <li><a href="#">Teacher & Staff</a></li>
+            <li><a href="#">Contact us</a></li>
+            <li><a href="#">Privacy policy</a></li>
+
+          </ul>
+        </div>
+      </div>
+
+      <!-- COLUMN 4 (WORKING HOURS) -->
+      <div class="col-lg-3 col-md-6">
+        <div class="school-footer-widget">
+          <h5>Working Hours</h5>
+
+          <div class="school-footer-hours">
+            <div class="hours-row">
+              <span>Mon-Fri</span>
+              <span>08:30-17:00</span>
+            </div>
+
+            <div class="hours-row">
+              <span>Saturday</span>
+              <span>08:30-16:00</span>
+            </div>
+
+            <div class="hours-row">
+              <span>Sunday</span>
+              <span class="closed">Closed</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="school-footer-divider"></div>
+
+    <!-- BOTTOM -->
+    <div class="text-center school-footer-bottom">
+      <p class="mb-0">
+        All Rights Reserved to St.Anthony's Grammar High School
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // Video Gallery Data with YouTube Embed IDs
+  const videoData = [
+    // Events Category
+    { id: 1, title: "Annual Day Celebration 2025 - Grand Finale", category: "events", videoId: "dQw4w9WgXcQ", thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", date: "March 15, 2025", duration: "12:30", views: "2.5K" },
+    { id: 2, title: "Independence Day Celebrations 2025", category: "events", videoId: "9bZkp7q19f0", thumbnail: "https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg", date: "August 15, 2025", duration: "08:45", views: "1.8K" },
+    { id: 3, title: "Republic Day Parade 2025", category: "events", videoId: "kJQP7kiw5Fk", thumbnail: "https://img.youtube.com/vi/kJQP7kiw5Fk/maxresdefault.jpg", date: "January 26, 2025", duration: "10:20", views: "1.2K" },
+    { id: 4, title: "Teachers' Day Special Program", category: "events", videoId: "fJ9rUzIMcZQ", thumbnail: "https://img.youtube.com/vi/fJ9rUzIMcZQ/maxresdefault.jpg", date: "September 5, 2025", duration: "15:00", views: "3.1K" },
+    
+    // Sports Category
+    { id: 5, title: "Annual Sports Day 2025 Highlights", category: "sports", videoId: "tgbNymZ7vqY", thumbnail: "https://img.youtube.com/vi/tgbNymZ7vqY/maxresdefault.jpg", date: "December 20, 2025", duration: "18:30", views: "4.2K" },
+    { id: 6, title: "Inter-School Cricket Tournament Final", category: "sports", videoId: "CevxZvSJLk8", thumbnail: "https://img.youtube.com/vi/CevxZvSJLk8/maxresdefault.jpg", date: "November 10, 2025", duration: "22:15", views: "3.5K" },
+    { id: 7, title: "International Yoga Day Celebration", category: "sports", videoId: "L_LUpnjgPso", thumbnail: "https://img.youtube.com/vi/L_LUpnjgPso/maxresdefault.jpg", date: "June 21, 2025", duration: "06:45", views: "1.5K" },
+    { id: 8, title: "Football Championship Highlights", category: "sports", videoId: "KPlK0lZQscs", thumbnail: "https://img.youtube.com/vi/KPlK0lZQscs/maxresdefault.jpg", date: "February 10, 2025", duration: "14:20", views: "2.8K" },
+    
+    // Academic Category
+    { id: 9, title: "Science Exhibition 2025 - Innovative Projects", category: "academic", videoId: "M7lc1UVf-VE", thumbnail: "https://img.youtube.com/vi/M7lc1UVf-VE/maxresdefault.jpg", date: "October 5, 2025", duration: "11:30", views: "2.1K" },
+    { id: 10, title: "Digital Classroom - Smart Learning", category: "academic", videoId: "0Tzf14KSc3Q", thumbnail: "https://img.youtube.com/vi/0Tzf14KSc3Q/maxresdefault.jpg", date: "August 20, 2025", duration: "05:45", views: "1.9K" },
+    { id: 11, title: "Library Week Celebrations", category: "academic", videoId: "nmgFHR98b4g", thumbnail: "https://img.youtube.com/vi/nmgFHR98b4g/maxresdefault.jpg", date: "September 12, 2025", duration: "07:30", views: "1.1K" },
+    { id: 12, title: "Robotics Workshop for Students", category: "academic", videoId: "VUbpbqkNVBw", thumbnail: "https://img.youtube.com/vi/VUbpbqkNVBw/maxresdefault.jpg", date: "November 25, 2025", duration: "16:20", views: "3.2K" },
+    
+    // Cultural Category
+    { id: 13, title: "Diwali Celebrations 2025", category: "cultural", videoId: "OPf0YbXqDm0", thumbnail: "https://img.youtube.com/vi/OPf0YbXqDm0/maxresdefault.jpg", date: "October 30, 2025", duration: "09:15", views: "2.3K" },
+    { id: 14, title: "Christmas Carnival & Carol Singing", category: "cultural", videoId: "aAkMkVFwAoo", thumbnail: "https://img.youtube.com/vi/aAkMkVFwAoo/maxresdefault.jpg", date: "December 25, 2025", duration: "13:40", views: "1.7K" },
+    { id: 15, title: "Folk Dance Competition", category: "cultural", videoId: "1G4isv_Fylg", thumbnail: "https://img.youtube.com/vi/1G4isv_Fylg/maxresdefault.jpg", date: "March 8, 2025", duration: "08:50", views: "2.9K" },
+    { id: 16, title: "Annual Drama Competition", category: "cultural", videoId: "y6120QOlsfU", thumbnail: "https://img.youtube.com/vi/y6120QOlsfU/maxresdefault.jpg", date: "January 18, 2025", duration: "25:00", views: "1.4K" },
+    
+    // Achievements Category
+    { id: 17, title: "Award Ceremony - Best School Award", category: "achievements", videoId: "XcQx0JkQn8E", thumbnail: "https://img.youtube.com/vi/XcQx0JkQn8E/maxresdefault.jpg", date: "March 25, 2025", duration: "07:20", views: "2.2K" },
+    { id: 18, title: "Board Exam Toppers Felicitation", category: "achievements", videoId: "pWR9X8KqY20", thumbnail: "https://img.youtube.com/vi/pWR9X8KqY20/maxresdefault.jpg", date: "May 15, 2025", duration: "10:15", views: "3.8K" },
+    { id: 19, title: "State Level Quiz Winners", category: "achievements", videoId: "Cdpfcnv1Rr8", thumbnail: "https://img.youtube.com/vi/Cdpfcnv1Rr8/maxresdefault.jpg", date: "February 28, 2025", duration: "06:30", views: "1.6K" },
+    { id: 20, title: "District Level Recognition Ceremony", category: "achievements", videoId: "8bSmuD5pPYM", thumbnail: "https://img.youtube.com/vi/8bSmuD5pPYM/maxresdefault.jpg", date: "December 10, 2025", duration: "12:45", views: "2.0K" },
+    
+    // Virtual Tour Category
+    { id: 21, title: "Campus Virtual Tour", category: "virtual", videoId: "Ea_tW5FhTVI", thumbnail: "https://img.youtube.com/vi/Ea_tW5FhTVI/maxresdefault.jpg", date: "July 15, 2025", duration: "15:30", views: "5.2K" },
+    { id: 22, title: "Smart Classroom Experience", category: "virtual", videoId: "UPyXvGY9yBc", thumbnail: "https://img.youtube.com/vi/UPyXvGY9yBc/maxresdefault.jpg", date: "June 10, 2025", duration: "04:45", views: "2.1K" },
+    { id: 23, title: "Science Lab Virtual Walkthrough", category: "virtual", videoId: "Rvh9cNqQo9I", thumbnail: "https://img.youtube.com/vi/Rvh9cNqQo9I/maxresdefault.jpg", date: "May 5, 2025", duration: "08:20", views: "1.9K" },
+    { id: 24, title: "Sports Facilities Overview", category: "virtual", videoId: "kCxo8CqFfQ4", thumbnail: "https://img.youtube.com/vi/kCxo8CqFfQ4/maxresdefault.jpg", date: "April 12, 2025", duration: "06:15", views: "1.5K" }
+  ];
+
+  // Pagination variables
+  let currentPage = 1;
+  let itemsPerPage = 8;
+  let currentFilter = "all";
+  let filteredData = [...videoData];
+
+  // DOM Elements
+  const videoGrid = document.getElementById('videoGrid');
+  const paginationDiv = document.getElementById('pagination');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const totalCountSpan = document.getElementById('totalCount');
+
+  // Get category badge label
+  function getCategoryLabel(category) {
+    const labels = {
+      events: "🎪 Event",
+      sports: "🏆 Sports",
+      academic: "📚 Academic",
+      cultural: "🎭 Cultural",
+      achievements: "🏅 Achievement",
+      virtual: "🖥️ Virtual Tour"
+    };
+    return labels[category] || category;
+  }
+
+  // Filter data based on category
+  function filterData() {
+    if (currentFilter === "all") {
+      filteredData = [...videoData];
+    } else {
+      filteredData = videoData.filter(item => item.category === currentFilter);
+    }
+    currentPage = 1;
+    updateTotalCount();
+    renderVideoGrid();
+    renderPagination();
+  }
+
+  // Update total count display
+  function updateTotalCount() {
+    totalCountSpan.textContent = filteredData.length;
+  }
+
+  // Get current page items
+  function getCurrentPageItems() {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    return filteredData.slice(startIndex, endIndex);
+  }
+
+  // Get YouTube thumbnail fallback
+  function getThumbnail(videoId) {
+    return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+  }
+
+  // Open video modal
+  function openVideoModal(videoId, title, category, date, views) {
+    const modalHtml = `
+      <div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+          <button class="video-modal-close" onclick="closeVideoModal()">&times;</button>
+          <iframe 
+            class="video-modal-iframe" 
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+          <div class="video-modal-caption">
+            <strong>${title}</strong> | ${getCategoryLabel(category)} | ${date} | ${views} views
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVideoModal(event) {
+    if (event && event.target !== event.currentTarget && event.target.classList?.contains('video-modal-close') === false) return;
+    const modal = document.getElementById('videoModal');
+    if (modal) {
+      modal.remove();
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Make functions global
+  window.openVideoModal = openVideoModal;
+  window.closeVideoModal = closeVideoModal;
+
+  // Render video grid
+  function renderVideoGrid() {
+    const currentItems = getCurrentPageItems();
+    
+    if (currentItems.length === 0) {
+      videoGrid.innerHTML = `
+        <div class="no-results">
+          <i class="fas fa-video-slash"></i>
+          <h3>No videos found</h3>
+          <p>Try changing the category filter</p>
+        </div>
+      `;
+      return;
+    }
+
+    videoGrid.innerHTML = currentItems.map(item => `
+      <div class="video-card" onclick="openVideoModal('${item.videoId}', '${item.title.replace(/'/g, "\\'")}', '${item.category}', '${item.date}', '${item.views}')">
+        <div class="video-wrapper">
+          <img src="${getThumbnail(item.videoId)}" alt="${item.title}" class="video-thumbnail" onerror="this.src='https://placehold.co/800x450/0a1c4e/white?text=Video+Not+Available'">
+          <div class="play-button">
+            <i class="fas fa-play"></i>
+          </div>
+          <div class="video-duration">${item.duration}</div>
+          <div class="category-badge">${getCategoryLabel(item.category)}</div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">${item.title}</div>
+          <div class="card-date"><i class="far fa-calendar-alt"></i> ${item.date}</div>
+          <div class="card-views"><i class="fas fa-eye"></i> ${item.views} views</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Render pagination
+  function renderPagination() {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    
+    if (totalPages <= 1) {
+      paginationDiv.innerHTML = '';
+      return;
+    }
+
+    let paginationHTML = `
+      <button class="page-btn" id="firstPage" ${currentPage === 1 ? 'disabled' : ''}>
+        <i class="fas fa-angle-double-left"></i>
+      </button>
+      <button class="page-btn" id="prevPage" ${currentPage === 1 ? 'disabled' : ''}>
+        <i class="fas fa-angle-left"></i>
+      </button>
+      <div class="page-numbers">
+    `;
+
+    // Calculate page numbers to show
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, currentPage + 2);
+
+    if (startPage > 1) {
+      paginationHTML += `<button class="page-number" data-page="1">1</button>`;
+      if (startPage > 2) paginationHTML += `<span class="page-dots">...</span>`;
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      paginationHTML += `
+        <button class="page-number ${i === currentPage ? 'active' : ''}" data-page="${i}">
+          ${i}
+        </button>
+      `;
+    }
+
+    if (endPage < totalPages) {
+      if (endPage < totalPages - 1) paginationHTML += `<span class="page-dots">...</span>`;
+      paginationHTML += `<button class="page-number" data-page="${totalPages}">${totalPages}</button>`;
+    }
+
+    paginationHTML += `
+      </div>
+      <button class="page-btn" id="nextPage" ${currentPage === totalPages ? 'disabled' : ''}>
+        <i class="fas fa-angle-right"></i>
+      </button>
+      <button class="page-btn" id="lastPage" ${currentPage === totalPages ? 'disabled' : ''}>
+        <i class="fas fa-angle-double-right"></i>
+      </button>
+    `;
+
+    paginationDiv.innerHTML = paginationHTML;
+
+    // Add event listeners
+    document.getElementById('firstPage')?.addEventListener('click', () => goToPage(1));
+    document.getElementById('prevPage')?.addEventListener('click', () => goToPage(currentPage - 1));
+    document.getElementById('nextPage')?.addEventListener('click', () => goToPage(currentPage + 1));
+    document.getElementById('lastPage')?.addEventListener('click', () => goToPage(totalPages));
+    
+    document.querySelectorAll('.page-number').forEach(btn => {
+      btn.addEventListener('click', () => goToPage(parseInt(btn.dataset.page)));
+    });
+  }
+
+  // Go to specific page
+  function goToPage(page) {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderVideoGrid();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Category filter event listener
+  categoryFilter.addEventListener('change', (e) => {
+    currentFilter = e.target.value;
+    filterData();
+  });
+
+  // Initialize gallery
+  function init() {
+    filterData();
+  }
+
+  init();
+</script>
+
+
+<script src="js/school.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
